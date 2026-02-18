@@ -1,0 +1,120 @@
+# Nearly Free Electron Model: Band Structure Calculation
+# Name = Aman Pradhan
+# Roll No. = 2311020
+# CMP Assignment 3
+import numpy as np
+import matplotlib.pyplot as plt
+
+
+# PARAMETERS
+
+a = 1.0
+G = 2*np.pi/a
+hbar2_2m = 1.0
+Vg = 15
+
+k_vals = np.linspace(-3*np.pi, 3*np.pi, 600)
+N = 40   # number of plane waves
+
+bands = []
+
+# HAMILTONIAN BUILD
+
+for k in k_vals:
+
+    n_list = np.arange(-N//2, N//2 + 1)
+    size = len(n_list)
+    H = np.zeros((size, size))
+
+    for i,n in enumerate(n_list):
+        for j,m in enumerate(n_list):
+
+            if i == j:
+                H[i,j] = hbar2_2m*(k + n*G)**2
+
+            if abs(n-m) == 1:
+                H[i,j] = Vg
+
+    eigvals = np.linalg.eigvalsh(H)
+    bands.append(eigvals)
+
+bands = np.array(bands)
+
+# CALCULATE SLOPE dE/dk
+
+slope_data = []
+
+symmetry_points = [0, np.pi, -np.pi, 3*np.pi, -3*np.pi]
+
+for band_index in range(5):  # check first 5 bands
+
+    Eband = bands[:, band_index]
+    dE = np.gradient(Eband, k_vals)
+
+    for sp in symmetry_points:
+        idx = np.argmin(abs(k_vals - sp))
+        slope_data.append((band_index+1, sp, dE[idx]))
+
+
+# BAND GAP CALCULATION
+
+# gap at k = pi/a
+idx_gap = np.argmin(abs(k_vals - np.pi))
+gap = bands[idx_gap,1] - bands[idx_gap,0]
+
+
+# PLOT
+
+plt.figure(figsize=(8,5))
+
+for i in range(8):
+    plt.plot(k_vals, bands[:,i], color='magenta')
+
+for x in symmetry_points:
+    plt.axvline(x, linestyle=':', color='black')
+
+plt.title("Nearly Free Electron Band Structure")
+plt.xlabel("k")
+plt.ylabel("Energy")
+plt.grid(True)
+plt.tight_layout()
+plt.savefig("band_structure.png")
+plt.show()
+
+
+
+
+# WRITE OBSERVATION FILE
+
+f = open("observation.txt","w",encoding="utf-8")
+
+f.write("OBSERVATION:\n\n")
+f.write("OBSERVATION FROM PYTHON CALCULATION\n\n")
+
+f.write("1. Zero slope verification:\n")
+for data in slope_data:
+    band, kpoint, slope = data
+    f.write(f"Band {band} at k={kpoint:.2f} : dE/dk = {slope:.5f}\n")
+
+
+f.write("From numerical calculation of dE/dk, it is observed that\n")
+f.write("slope becomes nearly zero only for those bands which form\n")
+f.write("an extremum (minimum or maximum) at symmetry points.\n\n")
+
+f.write("At k = 0 (center of Brillouin zone):\n")
+f.write("Only bands having extrema at k = 0 show zero slope.\n")
+f.write("Higher bands may pass through k = 0 without extremum,\n")
+f.write("hence their slope is not zero.\n\n")
+
+f.write("At Brillouin zone boundaries (k = ±π/a, ±3π/a):\n")
+f.write("Degeneracy occurs due to Bragg reflection.\n")
+f.write("Top of valence band and bottom of conduction band form\n")
+f.write("extrema and show zero slope.\n\n")
+
+f.write("Thus, zero slope occurs only at band extrema located at\n")
+f.write("the center and edges of Brillouin zones, not for all bands.\n")
+f.write("This is consistent with nearly-free electron theory.\n")
+
+f.close()
+print("Graph saved: band_structure.png")
+print("observation.txt file created with final conclusion.")

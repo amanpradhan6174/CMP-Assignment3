@@ -1,0 +1,47 @@
+OBSERVATION:
+
+OBSERVATION FROM PYTHON CALCULATION
+
+1. Zero slope verification:
+Band 1 at k=0.00 : dE/dk = -0.01345
+Band 1 at k=3.14 : dE/dk = 0.01204
+Band 1 at k=-3.14 : dE/dk = -0.01204
+Band 1 at k=9.42 : dE/dk = 0.01806
+Band 1 at k=-9.42 : dE/dk = -0.01806
+Band 2 at k=0.00 : dE/dk = 0.40441
+Band 2 at k=3.14 : dE/dk = -0.05041
+Band 2 at k=-3.14 : dE/dk = 0.05041
+Band 2 at k=9.42 : dE/dk = -0.07562
+Band 2 at k=-9.42 : dE/dk = 0.07562
+Band 3 at k=0.00 : dE/dk = -0.48397
+Band 3 at k=3.14 : dE/dk = 4.52246
+Band 3 at k=-3.14 : dE/dk = -4.52246
+Band 3 at k=9.42 : dE/dk = 8.27703
+Band 3 at k=-9.42 : dE/dk = -8.27703
+Band 4 at k=0.00 : dE/dk = 12.46197
+Band 4 at k=3.14 : dE/dk = -4.56762
+Band 4 at k=-3.14 : dE/dk = 4.56762
+Band 4 at k=9.42 : dE/dk = -8.34477
+Band 4 at k=-9.42 : dE/dk = 8.34477
+Band 5 at k=0.00 : dE/dk = -12.52601
+Band 5 at k=3.14 : dE/dk = 10.42975
+Band 5 at k=-3.14 : dE/dk = -10.42975
+Band 5 at k=9.42 : dE/dk = 31.30382
+Band 5 at k=-9.42 : dE/dk = -31.30382
+From numerical calculation of dE/dk, it is observed that
+slope becomes nearly zero only for those bands which form
+an extremum (minimum or maximum) at symmetry points.
+
+At k = 0 (center of Brillouin zone):
+Only bands having extrema at k = 0 show zero slope.
+Higher bands may pass through k = 0 without extremum,
+hence their slope is not zero.
+
+At Brillouin zone boundaries (k = ±π/a, ±3π/a):
+Degeneracy occurs due to Bragg reflection.
+Top of valence band and bottom of conduction band form
+extrema and show zero slope.
+
+Thus, zero slope occurs only at band extrema located at
+the center and edges of Brillouin zones, not for all bands.
+This is consistent with nearly-free electron theory.
